@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manchang's Website</title>
+<style>
+    /* i styled each tags to meet my requirements  */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+        
+    }
+    p{
+        padding: 3px;
+    }
+
+div h1{
+    text-align: center;
+    
+}
+/* this container holder the other contents inside the body for easy styling */
+.main_container{ 
+    background-color: #ececec;
+    padding: 20px 3rem;
+    margin: 20px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    width: 60rem;
+    height: 70vh;
+    border-radius: 0.5rem;
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.1);
+}
+
+button {
+    background-color: #0adaff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 60px;
+   
+}
+a{
+    text-decoration: none;
+    color: white;
+    font-size: large;
+}
+
+</style>
+</head>
+<body>
+<div class="main_container">
+    <h1> WELCOME TO MY WEBSITE </h1> 
+
+<section>
+    <h2>About Me</h2>
+    <!-- i used the p tag to seperate my content from m header , i aslso made use of class to help in styling -->
+    <p class="text"> Hello, my name is Manchang Shedrach. I am a second-year student in the Faculty of Computing at the University of Jos, 
+        Plateau State, with matriculation number UJ/2024NS/0927. I am passionate about solving real world problems using my tech skills. </p>
+</section>
+
+
+<section> <h2>About The Page</h2>
+    <P>This is my static webpage for INS 205 assessment </P>
+</section>
+    
+<section> 
+    <h2>Contact</h2>
+    <p>For enquires, you can send an email to </p>
+  <button ><a href="mailto:2024NS0927@unijos.edu.ng">Send Mail</a></button>
+</section>
+
+ </div>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0927"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+
+
+</body>
+</html>
